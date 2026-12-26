@@ -1,0 +1,19 @@
+name: Talib-Upload
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/talib-upload.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch --depth 1 https://github.com/ySAKURAe/SAKURA-Web 9cc7bed1e0409d0b5e3339819a3dc70c6472432f
+          git checkout FETCH_HEAD -- index.html sw.js manifest.webmanifest icon-192.png icon-512.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Neue Version der Roadmap"
+          git push
