@@ -2536,6 +2536,10 @@ let progressData=(function(){
   catch(e){return {};}
 })();
 let _currentPanelBook=null; // tracks which book is open in panel
+// the other language edition shares this storage and names a few books differently
+const OTHER_NAME={"Al-Usul al-Thalatha — Die drei Grundlagen": "Al-Usul al-Thalatha — The Three Fundamentals", "Al-Qawa'id al-Arba'a — Die vier Grundregeln": "Al-Qawa'id al-Arba'a — The Four Principles", "Nawaqid al-Islam — Die Nichtigkeitsgründe des Islam": "Nawaqid al-Islam — Nullifiers of Islam", "Shurut al-Salah — Bedingungen, Pfeiler & Pflichten": "Shurut al-Salah — Conditions, Pillars & Obligations", "Al-Ziyadat — 8 Hadithe von Ibn Rajab": "Al-Ziyadat — 8 Hadiths of Ibn Rajab", "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Studium der Adilla)": "Bidayat al-Mujtahid wa Nihayat al-Muqtasid — Ibn Rushd (Study of Adillah)", "Alfiyyat Ibn Malik — 1002 Verse": "Alfiyyat Ibn Malik — 1002 verses", "Al-Mu'allaqat — Vorislamische Oden": "Al-Mu'allaqat — Pre-Islamic Odes"};
+function renameKeys(o){Object.keys(OTHER_NAME).forEach(k=>{if(o[k]!==undefined){const n=OTHER_NAME[k];if(o[n]===undefined)o[n]=o[k];delete o[k];}});}
+renameKeys(progressData);
 Object.keys(SAME_BOOK).forEach(o=>{if(progressData[o]&&!progressData[SAME_BOOK[o]])progressData[SAME_BOOK[o]]=progressData[o];});
 
 /* ── Progress helpers ──────────────────────────────── */
@@ -2567,6 +2571,7 @@ let reviewData=(function(){
   try{const d=JSON.parse(localStorage.getItem('talib_reviews')||'{}');return (d&&typeof d==='object'&&!Array.isArray(d))?d:{};}
   catch(e){return {};}
 })();
+renameKeys(reviewData);
 // Drop any review entries that are not valid memorize texts (data hygiene)
 (function sanitizeReviews(){
   let changed=false;
