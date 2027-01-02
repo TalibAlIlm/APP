@@ -1458,6 +1458,39 @@ body::before,body::after{display:none}
 .rv-links button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--gold);border-radius:22px;background:none;color:var(--gold2);font:inherit;font-size:15px;cursor:pointer;transition:background-color .2s}.rv-links button .ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #btn-rec{grid-column:1/-1;justify-content:center;border-color:var(--gold);color:var(--gold2);font:inherit;font-size:16px;background:none;cursor:pointer;width:100%}#btn-rec .ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#btn-rec[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.rec-m>svg{animation:none!important}.rec-l{display:none}}
+/* ═══ TODAY ═══ the badge opens one small card with what is waiting today */
+#review-badge{appearance:none;-webkit-appearance:none;line-height:1.2;position:relative}
+#review-badge .td-s{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;flex:none;transition:transform .7s cubic-bezier(.2,.9,.22,1)}
+#review-badge[aria-expanded=true] .td-s{transform:rotate(45deg)}
+#review-badge .rv-count:empty{display:none}
+#review-badge .rv-count{min-width:1.45em;height:1.45em;border-radius:1em;padding:0 .35em;display:grid;place-items:center;background:currentColor;font-size:.86em;letter-spacing:0;margin-right:-2px}
+#review-badge .rv-count span{color:var(--b17);line-height:1}
+[data-theme=light] #review-badge .rv-count span{color:#f7eed9}
+#today{position:fixed;z-index:194;width:min(344px,calc(100vw - 20px));padding:5px;border-radius:16px;border:1px solid var(--l15);background:linear-gradient(180deg,var(--b25),var(--b26));box-shadow:0 18px 46px var(--s11);color:var(--text);font-family:'Alegreya Sans',Zeichen,Honor,sans-serif;
+  opacity:0;visibility:hidden;transform:translateY(-10px) scale(.9);transform-origin:calc(100% - 44px) -12px;transition:opacity .2s ease,transform .26s cubic-bezier(.4,0,.7,.2),visibility 0s .26s;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);overflow-y:auto;scrollbar-width:none}
+#today::-webkit-scrollbar{display:none}
+#today.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .5s cubic-bezier(.2,1.12,.3,1),visibility 0s}
+.td-r{display:flex;align-items:center;min-height:56px;position:relative;border-radius:12px}
+.td-r+.td-r::before{content:"";position:absolute;top:0;left:54px;right:12px;height:1px;background:var(--border);opacity:.8}
+.td-i,.td-k{width:52px;height:56px;flex:none;display:grid;place-items:center;color:var(--c,var(--gold2));background:none;border:0;padding:0}
+.td-i svg,.td-k svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.td-k{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.td-k path{stroke-dasharray:1;stroke-dashoffset:1;stroke:var(--b17);stroke-width:2.3;transition:stroke-dashoffset .3s .08s ease-out}
+.td-k circle{fill:currentColor;fill-opacity:0;transition:fill-opacity .22s ease}
+.td-k[aria-pressed=true] path{stroke-dashoffset:0}.td-k[aria-pressed=true] circle{fill-opacity:1}
+[data-theme=light] .td-k path{stroke:#fffaf0}
+.td-g{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:56px;padding:7px 12px 7px 0;color:inherit;font:inherit;text-align:left;text-decoration:none;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.td-g>span{flex:1;min-width:0;display:grid;gap:1px}
+.td-g b,.td-g small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-g b{font-weight:500;font-size:16.5px;line-height:1.25;color:var(--text)}
+.td-g small{font-size:14px;line-height:1.25;color:var(--muted)}
+.td-g>svg{width:7px;height:13px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.td-r.ok b{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:1.5px;color:var(--muted)}
+@media(hover:hover){.td-g:hover>svg{transform:translateX(3px)}.td-r:hover{background:var(--b22)}}
+.td-g:focus-visible,.td-k:focus-visible{outline:2px solid var(--gold2);outline-offset:-3px}
+@media(max-width:700px){.has-due .legend{padding-right:var(--tdw,136px)}#review-badge{position:fixed}}
+@media(min-width:701px) and (max-width:1279px){#review-badge .td-w{display:none}}
+@media(prefers-reduced-motion:reduce){#today,#today.open,#review-badge .td-s,.td-k path,.td-k circle{transition-duration:.01s}}
 #kp{--ia-soft:var(--t25);--ia-chip:var(--b27);--ia-dim:var(--b86);--ia-h:Cinzel,Kapitale,"Alegreya Sans",Zeichen,Honor,serif;--ia-hw:500;--ia-bg:var(--v10);--ia-ink:var(--v11);--ia-line:var(--v12);--ia-key:var(--v3);--ia-on:var(--v13)}
 </style>
 <meta name="theme-color" content="#0c0904">
@@ -1648,9 +1681,7 @@ body::before,body::after{display:none}
       <span id="madhab-badge" class="hdd-trigger" role="button" tabindex="0" data-k onclick="toggleHdd('madhab-dd',event)" title="Change madhhab" aria-haspopup="true" aria-expanded="false"></span>
       <div class="hdd-menu" id="madhab-menu"></div>
     </div>
-    <span id="review-badge" onclick="openReviewSession()" title="Texts due for review" style="display:none">
-      <span class="rv-icon"><svg class="rva" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.400-5.700"/><path d="M20.300 2.800v4.700h-4.700"/></svg></span><span class="rv-count">0</span>
-    </span>
+    <button type="button" id="review-badge" aria-haspopup="true" aria-expanded="false" aria-controls="today" style="display:none"><svg class="td-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500h13v13h-13z"/><path d="M12 2.800l9.200 9.200-9.200 9.200L2.800 12z"/></svg><span class="td-w">Today</span><span class="rv-count"></span></button>
   </div>
 </div>
 
@@ -3085,9 +3116,9 @@ renameKeys(progressData);mergeSame(progressData);
 const BACKUP=(()=>{
   const ST="talib_keep",FILE="Talib-al-Ilm-Backup.json",DAY=864e5,NOTES="talib-al-ilm-v3",PLAN="talib_planner_v3",GYM="quwwa_v1";
   const KEYS=["talib_progress","talib_reviews","talib_paths","talib_specs","talib_madhab","talib_theme",PLAN,"talib_planner_lang","layl_times","layl_fmt","layl_lang",GYM,"quwwa_lang","fawaaid-lang",NOTES];
-  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung einspielen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
+  const W={de:{h:"Alles sichern",p:"Eine Datei für Wegweiser, Fawāʾid, Miqāt und QUWWA.",go:"Jetzt sichern",back:"Sicherung zurückholen",shut:"Schließen",later:"Später",save:"Sichern",card:"Sichere alle deine Daten",never:"Noch keine Sicherung vorhanden.",last:"Zuletzt gesichert: <b>#</b>",swap:"Ersetzt die Sicherung vom #.",swapped:"Die Sicherung vom # wurde ersetzt.",auto:"Automatisch gesichert",ok:"Gesichert",not:"PDFs und Aufnahmen sind nicht dabei.",every:"Du wirst alle zwei Wochen erinnert, wenn Neues dazugekommen ist.",
       pick:"Wähle einmal, wo die Datei liegen soll. Danach wird sie jedes Mal automatisch ersetzt.",same:"Die Datei wird automatisch ersetzt.",ios:"Wähle „In Dateien sichern“.",ios2:"Wähle „In Dateien sichern“, denselben Ordner und dann „Ersetzen“.",share:"Speichere die Datei an einem Ort, den du wiederfindest.",dl:"Die Datei liegt danach in deinen Downloads.",dl2:"Dein Browser legt eine neue Datei an. Die ältere kannst du danach löschen.",
-      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung einspielen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Einspielen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
+      n:[["Text","Texte"],["Notiz","Notizen"],["Aufgabe","Aufgaben"],["Übung","Übungen"]],empty:"Es gibt noch nichts zu sichern.",q:"Sicherung zurückholen?",from:"Vom <b>#</b>",keep:"Was auf diesem Gerät schon da ist, bleibt erhalten.",take:"Zurückholen",no:"Nicht jetzt",done:"Alles ist wieder da",fine:"Fertig",bad:"Diese Datei ist keine Sicherung dieser Apps.",err:"Die Datei konnte nicht gespeichert werden.",full:"Dein Browser kann gerade nichts mehr speichern. Gib etwas Speicher frei und lade die Seite neu."},
     en:{h:"Back up everything",p:"One file for the roadmap, Fawāʾid, Miqāt and QUWWA.",go:"Back up now",back:"Restore a backup",shut:"Close",later:"Later",save:"Back up",card:"Back up all your data",never:"No backup yet.",last:"Last backup: <b>#</b>",swap:"Replaces the backup from #.",swapped:"The backup from # has been replaced.",auto:"Backed up automatically",ok:"Backed up",not:"PDFs and recordings are not included.",every:"You get a reminder every two weeks if there is something new.",
       pick:"Choose once where the file should be. After that it is replaced automatically every time.",same:"The file is replaced automatically.",ios:"Choose “Save to Files”.",ios2:"Choose “Save to Files”, the same folder and then “Replace”.",share:"Save the file in a place where you will find it again.",dl:"You will find the file in your downloads.",dl2:"Your browser creates a new file. You can delete the older one afterwards.",
       n:[["text","texts"],["note","notes"],["task","tasks"],["exercise","exercises"]],empty:"There is nothing to back up yet.",q:"Restore this backup?",from:"From <b>#</b>",keep:"Whatever is already on this device stays.",take:"Restore",no:"Not now",done:"Everything is back",fine:"Done",bad:"This file is not a backup of these apps.",err:"The file could not be saved.",full:"Your browser cannot save anything right now. Free up some storage and reload the page."}};
@@ -3369,15 +3400,7 @@ function getDueReviews(){
     .sort((a,b)=>reviewData[a].due<reviewData[b].due?-1:reviewData[a].due>reviewData[b].due?1:(reviewData[a].s||9)-(reviewData[b].s||9)); // longest overdue first, then the weakest
 }
 function updateReviewBadge(){
-  const due=getDueReviews();
-  const badge=document.getElementById('review-badge');
-  if(!badge)return;
-  if(due.length){
-    badge.style.display='flex';document.body.classList.add('has-due');
-    badge.querySelector('.rv-count').textContent=due.length;
-  } else {
-    badge.style.display='none';document.body.classList.remove('has-due');
-  }
+  if(updateReviewBadge.on)TODAY.refresh();
   refreshHifzIfActive();
 }
 
@@ -3423,7 +3446,7 @@ function flyBack(){
 }
 const nod=e=>calm.matches||e.animate([{transform:"scale(.9)"},{transform:"scale(1.07)",offset:.45},{transform:"scale(1)"}],{duration:420,easing:"ease-out"});
 function openReviewSession(first,group){
-  AIR.finish(); const due=getDueReviews(),g=group&&hzGroups().find(x=>x.k===group); let q=g?due.filter(n=>g.items.some(e=>e.n===n)):due;
+  TODAY.shut();AIR.finish(); const due=getDueReviews(),g=group&&hzGroups().find(x=>x.k===group); let q=g?due.filter(n=>g.items.some(e=>e.n===n)):due;
   if(typeof first==="string"&&q.includes(first))q=[first,...q.filter(n=>n!==first)];
   if(!q.length)return;
   const m=document.getElementById("review-modal"),from=m.classList.contains("show")?null:sources(q);
@@ -4571,8 +4594,8 @@ const TUT_STEPS=[
    text:"Switch the school of fiqh here. All other sciences stay visible."},
  {el:"#progress-panel", title:"Your progress",
    text:"These bars show what you have started and finished. You can also save a backup here.",panel:true},
- {el:"#review-badge", title:"Spaced repetition",
-   text:"Finished texts come back for review: what sits firmly, less often, what is hard, more often. PDF and recording are right there, and a wrong tap is easily taken back.",forceShow:"#review-badge"},
+ {el:"#review-badge", title:"Today",
+   text:"Here you see what is waiting today: reviews, your next task, open questions and the last third of the night. In the reviews, what is solid comes less often, and what is hard comes more often.",forceShow:"#review-badge"},
  {el:()=>document.getElementById(window.matchMedia("(max-width:860px)").matches?"btn-more":"theme-sw"), title:"Light or dark",
    get text(){return window.matchMedia("(max-width:860px)").matches?"In the ⋯ menu you switch to the light edition, for the day, in the style of an old manuscript.":"This switch turns on the light edition for the day, in the style of an old manuscript.";}},
  {el:"#btn-notes", title:"Companion apps",
@@ -4587,6 +4610,7 @@ const TUT_STEPS=[
 let _tutWasList=false;
 let _tutIdx=0;
 function startTutorial(){
+  TODAY.shut();
   _tutWasList=document.getElementById("listview").classList.contains("show");
   setView('tree'); // tutorial highlights tree-view elements
   _tutIdx=0;
@@ -5412,9 +5436,103 @@ function openFromHash(from){
   openByName(found.data.name);
 }
 // open deep link after splash/welcome settle
-if(START==="#review"||START==="#hifz"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} setTimeout(()=>{if(!hasWelcomed())return;setView("hifz");if(START==="#review"&&getDueReviews().length)setTimeout(openReviewSession,500);},2300);}
+/* from the menu of the app icon; the app may be open already */
+function jump(h){ if(!/^#(review|hifz|today|note|task)$/.test(h))return false; try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} if(h==="#note"||h==="#task"){location.href="https://talibalilm.github.io/"+(h==="#note"?"FAWAAID/#new":"MIQAAT/#add");return true;}
+  if(!hasWelcomed())return true; if(h==="#today"){TODAY.open();return true;} if(viewNow()!=="hifz")setView("hifz"); if(h==="#review"&&getDueReviews().length)setTimeout(openReviewSession,500); return true; }
+if(/^#(note|task)$/.test(START))jump(START); else if(START)setTimeout(()=>jump(START),2300);
+addEventListener("hashchange",()=>{if(jump(location.hash))closePanel();});
 if(START.indexOf("book=")>-1){setTimeout(()=>openFromHash(START),2300);}
-BACKUP.start({late:2600,layer:()=>window._layer&&_layer(),busy:()=>_waiting||!!document.querySelector("#tutorial.show,#track-screen.show,#review-modal.show,#move-modal.show,#panel.open,#search-wrap.open,.hdd.open,#progress-panel.open,#rec-modal.show")||(document.getElementById("splash")||{}).offsetHeight>0});
+/* ═══ TODAY ═══ what is waiting today, gathered from the roadmap, Fawāʾid, Miqāt and Layl. All of them keep their data on the same address. */
+const TODAY=(()=>{
+  const W={h:"Today",rev:["# text to review","# texts to review"],go:"Your next text",note:["# note to review","# notes to review"],ask:["# open question","# open questions"],less:"For your next lesson",from:"Last third from #",til:"Last third until #",fajr:"Until Fajr at #",now:"It is now",all:"Every task complete",tick:"Mark done",sect:["Maghrib – Isha","After Isha","Before Fajr","Fajr – Dhuhr","Dhuhr – Asr","Asr – Maghrib"]}, HOME="https://talibalilm.github.io/", $=id=>document.getElementById(id), read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}}, put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}, obj=k=>{try{return JSON.parse(read(k)||"null");}catch(e){return null;}};
+  const DAY=(()=>{
+  const Z={Berlin:[51,10.5],Vienna:[48,15],Zurich:[47,8.3],Busingen:[48,8.7],Amsterdam:[52,5],Brussels:[51,4.5],Luxembourg:[50,6],Paris:[47,2.5],London:[52.5,-1.5],Dublin:[53,-7],Madrid:[40,-3.7],Lisbon:[39,-9],Rome:[42,12.5],Copenhagen:[56,10],Oslo:[60,10],Stockholm:[59,16],Helsinki:[61,25],Warsaw:[52,20],Prague:[50,15],Budapest:[47,19],Belgrade:[44,20.5],Sarajevo:[44,18],Skopje:[42,21.5],Tirane:[41,20],Athens:[38,24],Istanbul:[40,31],Moscow:[55.5,38],Casablanca:[33,-7],Algiers:[36,3],Tunis:[36,10],Tripoli:[32,13],Cairo:[30,31],Khartoum:[15.5,32.5],Lagos:[8,6],Dakar:[14.5,-17],Nairobi:[-1,37],Mogadishu:[2,45],Johannesburg:[-27,28],Jerusalem:[31.8,35.2],Gaza:[31.5,34.5],Hebron:[31.5,35],Amman:[32,36],Beirut:[34,35.5],Damascus:[33.5,36.3],Baghdad:[33,44],Riyadh:[23.5,42],Kuwait:[29,48],Qatar:[25,51],Dubai:[25,55],Muscat:[23,58],Aden:[14,45],Tehran:[35,52],Karachi:[29,69],Kabul:[34,68],Kolkata:[22,79],Calcutta:[22,79],Dhaka:[24,90],Jakarta:[-6.5,107],Kuala_Lumpur:[3.2,101.7],Singapore:[1.3,104],New_York:[40,-76],Toronto:[44,-79.5],Chicago:[40,-90],Denver:[39,-106],Los_Angeles:[36,-119],Vancouver:[49,-123],Sydney:[-33.5,151],Melbourne:[-37.5,145],Brisbane:[-27,153],Perth:[-32,116],Auckland:[-38,175]};
+  const area={Europe:49,Africa:10,Asia:30,America:38,Australia:-33,Pacific:-15,Atlantic:35,Indian:-10};
+  function sun(d,h){ // minutes after midnight, good to about a quarter of an hour
+    let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){} const off=-d.getTimezoneOffset(),p=Z[z.split("/").pop()]||[area[z.split("/")[0]]??35,Math.min(-new Date(d.getFullYear(),0,1).getTimezoneOffset(),-new Date(d.getFullYear(),6,1).getTimezoneOffset())/4];
+    const n=(new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,1))/864e5,b=2*Math.PI*(n-80)/365,eot=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),dec=.4093*Math.sin(2*Math.PI*(n-80)/365),r=p[0]*Math.PI/180;
+    const c=(Math.sin(-.01454)-Math.sin(r)*Math.sin(dec))/(Math.cos(r)*Math.cos(dec)); const noon=720+off-4*p[1]-eot; return h===undefined?noon+Math.acos(Math.max(-1,Math.min(1,c)))*720/Math.PI:[noon,Math.acos(Math.max(-1,Math.min(1,(Math.sin(h)-Math.sin(r)*Math.sin(dec))/(Math.cos(r)*Math.cos(dec)))))*720/Math.PI,Math.acos(Math.max(-1,Math.min(1,(Math.sin(Math.atan(1/(1+Math.tan(Math.abs(r-dec)))))-Math.sin(r)*Math.sin(dec))/(Math.cos(r)*Math.cos(dec)))))*720/Math.PI]; }
+  const sunset=d=>sun(d);
+  /* which part of the day runs now: 0 after Maghrib … 5 after Asr */
+  const part=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),[noon,tw,asr]=sun(d,-.2618),set=sunset(d),fajr=Math.max(20,noon-tw),isha=Math.min(1420,noon+tw),last=set+(1440+fajr-set)*2/3; return m>=set?m<isha?0:m<last?1:2:m<fajr?m+1440<last?1:2:m<noon?3:m<noon+asr?4:5;};
+  const now=()=>{const d=new Date();if(d.getHours()*60+d.getMinutes()>=sunset(d))d.setDate(d.getDate()+1);return{w:d.getDay(),k:d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};};
+  const o=now();o.now=now;o.sunset=sunset;o.part=part;return o;
+})();
+  const SECT=["maghribIsha","afterIsha","beforeFajr","fajrDhuhr","dhuhrAsr","asrMaghrib"];
+  const cut=s=>{s=String(s||"").trim();return s.length>90?s.slice(0,88)+"…":s;};
+  /* Miqāt: the next open task, first in the time of day that runs now, then in the later ones, then in those before */
+  const MIQ="talib_planner_v3";
+  function plan(){
+    const d=obj(MIQ); if(!d)return null; const day=DAY.now(),some=t=>Array.isArray(t.days)&&t.days.length>0&&t.days.length<7,on=t=>t&&typeof t.t==="string"&&(!some(t)||t.days.includes(day.w)&&t.fin!==day.k),
+      L=SECT.map(k=>(Array.isArray(d[k])?d[k]:[]).filter(on)),done=t=>!!t.done&&(!some(t)||t.dk===day.k),all=L.flat(); if(!all.length)return null;
+    const now=DAY.part(),turn=[0,1,2,3,4,5].map(i=>(now+i)%6).sort((a,b)=>(a<now)-(b<now)||a-b); let at=-1,t=null; for(const i of turn){t=L[i].find(x=>!done(x));if(t){at=i;break;}}
+    return {d,day,some,done,L,t,at,left:all.filter(x=>!done(x)).length,over:read("miqat_fin")===day.k&&!all.some(done)};
+  }
+  const keep=p=>put(MIQ,JSON.stringify(p.d));
+  function fresh(p){ p.L.flat().forEach(t=>{if(p.some(t))t.fin=p.day.k;}); SECT.forEach(k=>(p.d[k]||[]).forEach(t=>{t.done=false;})); keep(p); put("miqat_fin",p.day.k); }     // everything is done: the plan begins anew, as in Miqāt itself
+  /* Fawāʾid: open questions and notes that are due */
+  function notes(){
+    let o=obj("talib_open"); if(!o){ const l=obj("talib-al-ilm-v3"); if(!Array.isArray(l))return {q:0,due:[]}; const txt=h=>{const d=document.createElement("div");d.innerHTML=(h||"").replace(/<(?:img|script|iframe)[^>]*>/gi,"");d.querySelectorAll(".pg-ref").forEach(e=>e.remove());return d.textContent.trim();}, Q=[];
+      l.forEach(d=>(d.blocks||[]).forEach(b=>{if(b.type==="question"&&!(b.ans||"").trim()&&txt(b.html))Q.push(1);})); o={q:Q.length,due:l.filter(d=>d.sr&&+d.sr.nextReview>0).map(d=>[+d.sr.nextReview,d.title||""])}; }
+    const end=new Date();end.setHours(24,0,0,0); return {q:+o.q||0,due:(Array.isArray(o.due)?o.due:[]).filter(x=>x[0]<end.getTime())};
+  }
+  /* Layl: the last third, from the times that were entered there */
+  function night(){
+    const s=obj("layl_times"),m=t=>{const p=/^(\d+):(\d+)/.exec(t||"");return p?+p[1]*60+ +p[2]:null;}; if(!s)return null; const a=m(s["n-maghrib"]),b=m(s["n-fajr"]); if(a===null||b===null)return null;
+    const n=b-a<=0?b-a+1440:b-a,third=(a+n*2/3)%1440,c=new Date(),now=c.getHours()*60+c.getMinutes(),into=(now-third+1440)%1440,h12=read("layl_fmt")==="12";
+    const f=x=>{x=Math.round(x)%1440;const h=x/60|0,i=String(x%60).padStart(2,"0");return h12?(h%12||12)+":"+i+" "+(h<12?"AM":"PM"):String(h).padStart(2,"0")+":"+i;}; return {from:f(third),to:f(b),now:into<n/3};
+  }
+  function nextText(){ let r=null; (function walk(n){ if(r)return; const d=n.data; if(d.type==="subject"&&isMadhabGrayed(n))return; if(d.type==="fork"&&chosenOf(d.id)<0&&forkApplies(d.id)){r=n;return;} if(d.type==="book"){if(!d.ref&&!progressData[d.name]&&onPath(d.name,null))r=n;return;} (n.children||n._children||[]).forEach(walk); })(root); return r; }
+  const I={petal:'<path d="M12 3.200c3.900 3.400 5.600 6.700 5.600 10A5.600 5.600 0 0 1 12 20.800a5.600 5.600 0 0 1-5.600-7.600c0-3.300 1.700-6.600 5.600-10z"/><path d="M12 9v11.500"/>',book:'<path d="M12 6.200C10 4.800 7.200 4.300 4 4.500v13.300c3.200-.2 6 .3 8 1.700 2-1.400 4.800-1.900 8-1.700V4.500c-3.200-.2-6 .3-8 1.700zM12 6.200v13.300"/>',ask:'<circle cx="12" cy="12" r="8.600"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.500 2.200c-.8.400-1.200.9-1.200 1.800M12 16.600v.1"/>',pen:'<path d="M5 19l1-4L16.300 4.700a1.700 1.700 0 0 1 2.400 0l.6.600a1.700 1.700 0 0 1 0 2.400L9 18z"/>',arc:'<path d="M3 17.500a9 9 0 0 1 18 0"/><path d="M2.500 17.500h19" opacity=".5"/><circle cx="16.500" cy="9.700" r="2.600" fill="currentColor" stroke="none"/>'};
+  const svg=(p,b)=>'<svg viewBox="'+(b||"0 0 24 24")+'" aria-hidden="true">'+p+'</svg>',GO=svg('<path d="M1 1l5 5.500L1 12"/>',"0 0 7 13"),n1=(a,n)=>a[n===1?0:1].replace("#",n);
+  const row=(c,i,b,s,act,href)=>'<div class="td-r" style="--c:'+c+'"'+(act?' data-a="'+act+'"':'')+'>'+(i.startsWith("<button")?i:'<span class="td-i">'+svg(i)+'</span>')+(href?'<a class="td-g" href="'+HOME+href+'" target="'+(href.startsWith("FAW")?"fawaaid":href.startsWith("MIQ")?"miqaat":"layl")+'">':'<button type="button" class="td-g">')+'<span><b>'+esc(b)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span>'+GO+(href?'</a>':'</button>')+'</div>';
+  const COL=()=>document.documentElement.dataset.theme==="light"?["#1f6b45","#a4552c","#7a3fa0","#2f4a9e","#1f6b45"]:["#6fe0a8","#f0a078","#c9a0f0","#a9bcf5","#6fd6a0"];
+  let held=null,holdT=0,nx=null,acts=0;
+  function rows(){
+    const C=COL(),due=getDueReviews(),N=notes(),p=plan(),L=night(),R=[]; acts=due.length+N.due.length+N.q;
+    if(due.length)R.push(row(C[0],I.petal,n1(W.rev,due.length),due.slice(0,4).map(n=>nameParts(n).title).join(", "),"rev"));
+    else{ nx=nextText(); if(nx)R.push(row(C[0],I.book,nx.data.type==="book"?nameParts(nx.data.name).title:nx.data.name,W.go,"next")); }
+    if(N.due.length)R.push(row(C[4],I.pen,n1(W.note,N.due.length),N.due.map(x=>cut(x[1])).filter(Boolean).slice(0,3).join(", "),"","FAWAAID/"));
+    if(p){ const tick=(on,l)=>'<button type="button" class="td-k" aria-pressed="'+on+'" aria-label="'+esc(l)+'">'+svg('<circle cx="12" cy="12" r="8.600"/><path pathLength="1" d="M8.200 12.300l2.700 2.700 5-5.700"/>')+'</button>';
+      if(p.over)R.push(row(C[1],'<button type="button" class="td-k" aria-pressed="true" tabindex="-1" disabled aria-hidden="true">'+svg('<circle cx="12" cy="12" r="8.600"/><path pathLength="1" d="M8.200 12.300l2.700 2.700 5-5.700"/>')+'</button>',W.all,"","","MIQAAT/"));
+      else if(p.t){ acts++; R.push(row(C[1],tick(false,W.tick+": "+p.t.t),p.t.t,W.sect[p.at],"task","MIQAAT/#at="+p.at)); } }
+    if(N.q)R.push(row(C[2],I.ask,n1(W.ask,N.q),W.less,"","FAWAAID/#questions"));
+    if(L)R.push(row(C[3],I.arc,(L.now?W.til:W.from).replace("#",L.now?L.to:L.from),L.now?W.now:W.fajr.replace("#",L.to),"","LAYL/"));
+    return R;
+  }
+  const box=document.createElement("section"); box.id="today"; box.setAttribute("aria-label",W.h); box.inert=true; document.body.append(box); let last="";
+  const badge=$("review-badge"),isOpen=()=>box.classList.contains("open");
+  function refresh(){
+    if(held)return; const due=getDueReviews().length,R=rows(),h=R.join(""); if(h!==last){last=h;box.innerHTML=h;}
+    badge.querySelector(".rv-count").innerHTML=due?"<span>"+due+"</span>":""; badge.setAttribute("aria-label",W.h+(due?": "+n1(W.rev,due):"")); badge.style.display=R.length?"flex":"none"; document.body.classList.toggle("has-due",R.length>0);
+    if(R.length)document.body.style.setProperty("--tdw",Math.round(badge.offsetWidth+24)+"px"); else shut();
+  }
+  function place(){ const r=badge.getBoundingClientRect(); box.style.top=Math.round(Math.max(r.bottom+9,($("header").getBoundingClientRect().bottom||0)+8))+"px"; box.style.right=Math.max(10,Math.round(innerWidth-r.right))+"px"; }
+  function open(){ if(isOpen())return; closeAllHdd();refresh(); if(badge.style.display==="none")return; place(); box.inert=false; box.classList.add("open"); badge.setAttribute("aria-expanded","true"); put("talib_today",stamp());
+    if(!calm.matches)[...box.children].forEach((e,i)=>e.animate([{opacity:0,transform:"translateY(-9px)"},{opacity:1,transform:"none"}],{duration:380,delay:70+i*48,easing:"cubic-bezier(.2,.9,.22,1)",fill:"backwards"})); }
+  function shut(){ if(!isOpen())return; if(box.contains(document.activeElement))badge.focus({preventScroll:true}); box.classList.remove("open"); box.inert=true; badge.setAttribute("aria-expanded","false"); }
+  const stamp=()=>new Date().toDateString();
+  /* a tick in the card is a tick in Miqāt; for a moment it can be taken back */
+  function tick(r){
+    const k=r.querySelector(".td-k"),p=plan(); if(held){ clearTimeout(holdT); const t=p&&p.L.flat().find(x=>x.id===held); if(t){t.done=false;keep(p);} held=null; k.setAttribute("aria-pressed","false"); r.classList.remove("ok"); return; }
+    if(!p||!p.t)return; const t=p.t; if(!t.id)t.id=Date.now()+"-t"; t.done=true; if(p.some(t))t.dk=p.day.k; keep(p); try{localStorage.removeItem("miqat_fin");}catch(e){} held=t.id; k.setAttribute("aria-pressed","true"); r.classList.add("ok"); if(navigator.vibrate)try{navigator.vibrate(9);}catch(e){}
+    clearTimeout(holdT); holdT=setTimeout(()=>{ held=null; const q=plan(); if(q&&!q.t)fresh(q); const was=box.querySelector('[data-a=task] .td-g b'); refresh(); const e=[...box.querySelectorAll(".td-k")].pop(); if(e&&was&&!calm.matches)e.parentNode.animate([{opacity:0,transform:"translateX(14px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.9,.22,1)"}); },1500);
+  }
+  badge.addEventListener("click",e=>{e.stopPropagation();isOpen()?shut():open();});
+  box.addEventListener("click",e=>{ const r=e.target.closest(".td-r"); if(!r)return; if(e.target.closest(".td-k")){if(r.dataset.a==="task")tick(r);return;} if(e.target.closest(".td-g")){ const a=r.dataset.a; shut(); if(a==="rev")openReviewSession(); else if(a==="next"&&nx){ if(nx.data.type==="book")openByName(nx.data.name); else{setView("tree");showNode(nx,true);} } } });
+  addEventListener("pointerdown",e=>{if(isOpen()&&!box.contains(e.target)&&!badge.contains(e.target))shut();},true);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&isOpen()){e.stopPropagation();shut();}},true);
+  addEventListener("resize",()=>{if(isOpen())place();});
+  addEventListener("storage",e=>{if([MIQ,"miqat_fin","talib_open","talib-al-ilm-v3","layl_times","layl_fmt"].includes(e.key))refresh();});
+  addEventListener("focus",refresh); document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();}); setInterval(()=>{if(!document.hidden)refresh();},60000);
+  new MutationObserver(()=>{last="";refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  /* once a day the card opens by itself, as soon as nothing else is on the screen */
+  const busy=()=>!!document.querySelector("#tutorial.show,#track-screen.show,#review-modal.show,#move-modal.show,#panel.open,#search-wrap.open,.hdd.open,#progress-panel.open,#rec-modal.show,#kp.on,#ia")||($("splash")||{}).offsetHeight>0;
+  function greet(n){ if(read("talib_today")===stamp())return; if($("tutorial").classList.contains("show")){put("talib_today",stamp());return;} if(!hasWelcomed()||document.hidden||busy()){if(n>0)setTimeout(greet,800,n-1);return;} refresh(); if(acts)open(); }
+  return {refresh,open,shut,isOpen,start(){updateReviewBadge.on=true;refresh();if(!/^#\w/.test(START))setTimeout(greet,1500,12);}};
+})();
+TODAY.start();
+BACKUP.start({late:2600,layer:()=>window._layer&&_layer(),busy:()=>_waiting||!!document.querySelector("#tutorial.show,#track-screen.show,#review-modal.show,#move-modal.show,#panel.open,#search-wrap.open,.hdd.open,#progress-panel.open,#rec-modal.show,#today.open")||(document.getElementById("splash")||{}).offsetHeight>0});
 if(_waiting)setTimeout(()=>{if(START!=="#install"){moveFromHash(START);return;}try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}installFromLink();},1700);
 
 /* ── #10 PWA: inline manifest + offline service worker ── */
