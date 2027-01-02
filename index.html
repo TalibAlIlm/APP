@@ -1491,6 +1491,39 @@ body::before,body::after{display:none}
 @media(max-width:700px){.has-due .legend{padding-right:var(--tdw,136px)}#review-badge{position:fixed}}
 @media(min-width:701px) and (max-width:1279px){#review-badge .td-w{display:none}}
 @media(prefers-reduced-motion:reduce){#today,#today.open,#review-badge .td-s,.td-k path,.td-k circle{transition-duration:.01s}}
+/* ═══ THE MENU OF A TEXT ═══ its name in two lines, one switch for the status, round buttons */
+#panel{--pn-ink:#efe7d6;--pn-soft:#a8997c;--pn-hair:rgba(232,201,122,.16);--pn-low:rgba(255,236,196,.055);--pn-gold:#dcb65a}
+[data-theme=light] #panel{--pn-ink:#35240f;--pn-soft:#775a31;--pn-hair:rgba(120,84,26,.2);--pn-low:rgba(120,84,26,.075);--pn-gold:#90641a}
+html:not([data-theme=light]) #panel{background:linear-gradient(168deg,#1e160c,#130d07 72%)}
+#panel-path,#panel-path span{color:var(--pn-soft)}#panel-path{font-size:15px}
+#panel-title{text-align:left;border:0;padding-top:6px;padding-bottom:18px;color:var(--pn-ink);font:500 25px/1.22 'Alegreya Sans',Zeichen,Honor,sans-serif;text-wrap:balance}
+#panel-title span{display:block;margin-top:5px;font-size:17px;font-weight:400;line-height:1.35;color:var(--pn-soft)}
+#panel-title::before{background:linear-gradient(90deg,var(--pn-hair),var(--pn-hair) calc(50% - 15px),transparent calc(50% - 14px),transparent calc(50% + 14px),var(--pn-hair) calc(50% + 15px))}
+#panel-mem{text-shadow:none;color:var(--pn-gold)}#panel-mem:empty{display:none}
+#panel-pick{border-radius:18px}
+#panel-progress{gap:0;margin:12px 20px 0;padding:4px!important;border-radius:18px;background:var(--pn-low)}
+.ppbtn,.ppbtn:hover{flex-direction:row;gap:9px;border:0;border-radius:14px;padding:13px 6px;font-size:16px;background:none;box-shadow:none;transform:none;color:var(--pn-soft)}
+.ppbtn:hover{color:var(--pn-ink)}.ppbtn:active{transform:scale(.97)}
+.ppbtn.pb-started.is-active,.ppbtn.pb-finished.is-active{color:var(--pn-ink);box-shadow:none}
+.ppbtn.pb-started.is-active{background:linear-gradient(160deg,rgba(232,201,122,.30),rgba(190,140,50,.18))}
+.ppbtn.pb-finished.is-active{background:linear-gradient(160deg,rgba(140,190,80,.34),rgba(80,130,40,.24))}
+#panel-review,[data-theme=light] #panel-review{border:0;background:none;margin-bottom:0;padding:12px 4px 2px;color:var(--pn-soft);font-size:15px;line-height:1.45;letter-spacing:0}
+#panel-review .pr-icon{color:#9ccf74}[data-theme=light] #panel-review .pr-icon{color:#3f7d2f}
+#panel-btns{display:flex;flex-flow:row wrap;justify-content:center;gap:4px;padding-top:18px}
+.pbtn,.pbtn:hover{position:relative;flex:1 1 0;max-width:33%;min-width:0;width:auto;min-height:0;flex-direction:column;justify-content:flex-start;gap:8px;padding:4px 0;border:0;background:none;box-shadow:none;transform:none;font-size:14.5px;letter-spacing:0;text-align:center;color:var(--pn-ink)}
+.pbtn .icon{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:21px;color:var(--pn-gold);background:radial-gradient(circle at 34% 24%,rgba(255,236,196,.15),rgba(255,236,196,.045) 62%);box-shadow:0 1px 0 rgba(255,236,196,.10) inset,0 4px 12px rgba(0,0,0,.28)}
+[data-theme=light] .pbtn .icon{background:radial-gradient(circle at 34% 24%,#fff,#f4e6c6 75%);box-shadow:0 1px 0 #fff inset,0 3px 9px rgba(92,62,18,.18)}
+.pbtn:hover .icon{transform:scale(1.06)}.pbtn:active .icon{transform:scale(.95)}
+.pbtn:focus-visible{outline:none}.pbtn:focus-visible .icon{outline:2px solid var(--pn-gold);outline-offset:3px}
+#note-n{position:absolute;left:calc(50% + 12px);top:2px;min-width:21px;height:21px;margin:0;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-size:13px;line-height:1;color:#1a1006;background:linear-gradient(160deg,#f3d98c,#c9983f)}#note-n:empty{display:none}
+#btn-rec,#btn-rec:hover{flex:0 0 100%;max-width:none;order:9;flex-direction:row;justify-content:center;gap:10px;margin-top:12px;min-height:54px;padding:10px 14px;border-radius:18px;font-size:17px;font-weight:500;color:#1a1006;background:linear-gradient(160deg,#f3d98c,#d3a347 55%,#bd8a33);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 8px 22px rgba(0,0,0,.28)}
+#btn-rec:hover{background:linear-gradient(160deg,#f8e2a0,#d9aa4e 55%,#c3903a)}#btn-rec:active{transform:scale(.98)}
+#btn-rec .icon,[data-theme=light] #btn-rec .icon{width:auto;height:auto;color:inherit;background:none;box-shadow:none}#btn-rec:focus-visible{outline:2px solid var(--pn-gold);outline-offset:3px}#btn-rec:focus-visible .icon{outline:none}#btn-rec[hidden]{display:none}
+.verses-box{flex-direction:row;align-items:baseline;justify-content:space-between;border:0;background:var(--pn-low)}.verses-label{font-size:15.5px;letter-spacing:0;text-transform:none;color:var(--pn-soft)}.verses-num{font-size:27px;color:var(--pn-ink);text-shadow:none}
+@media(max-width:700px){#panel{border-radius:26px 26px 0 0}#panel-title{font-size:24px}#panel-grip{background:var(--pn-hair)}}
+@media(prefers-reduced-motion:reduce){.pbtn:hover .icon,.pbtn:active .icon,#btn-rec:active,.ppbtn:active{transform:none}}
+#panel-note{padding-left:20px;padding-right:20px}#panel-desc{border:0;padding-bottom:0}#panel-sources{border:0;position:relative;padding-top:16px;margin-top:4px;color:var(--pn-soft)}#panel-sources::before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:var(--pn-hair)}
+@media(max-width:345px){.ppbtn,.ppbtn:hover{font-size:15px;gap:7px;padding:13px 3px}}
 #kp{--ia-soft:var(--t25);--ia-chip:var(--b27);--ia-dim:var(--b86);--ia-h:Cinzel,Kapitale,"Alegreya Sans",Zeichen,Honor,serif;--ia-hw:500;--ia-bg:var(--v10);--ia-ink:var(--v11);--ia-line:var(--v12);--ia-key:var(--v3);--ia-on:var(--v13)}
 </style>
 <meta name="theme-color" content="#0c0904">
@@ -4221,7 +4254,7 @@ function clearFocus(){focusedIds=null;clearAnimPath();if(_hereNode&&_hereNode.da
 
 function openPanel(data,treeNode){
   _currentPanelBook=data.name;
-  document.getElementById("panel-title").textContent=data.name;
+  {const t=document.getElementById("panel-title"),i=data.name.indexOf(" — ");t.textContent=i<0?data.name:data.name.slice(0,i);if(i>0){const e=document.createElement("span");e.textContent=data.name.slice(i+3);t.append(" ",e);}}
   const isQuran=(treeNode&&treeNode.parent&&treeNode.parent.data.color===SC.quran)
     || (data.sn&&data.sn.indexOf("Ḥifẓ")!==-1)
     || (data.sn&&data.sn.indexOf("Hifz")!==-1);
